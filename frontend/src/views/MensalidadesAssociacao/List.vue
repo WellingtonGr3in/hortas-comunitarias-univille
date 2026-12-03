@@ -327,7 +327,7 @@ export default {
 }
 
 .modal-card {
-  background: white;
+  background: var(--gg-superficie);
   width: min(640px, 95vw);
   max-height: 90vh;
   overflow: auto;

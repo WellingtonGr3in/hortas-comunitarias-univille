@@ -726,7 +726,7 @@ export default {
 
 <style scoped>
 .modal { overflow-y: auto; }
-.table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6c757d; font-weight: 600; }
+.table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gg-texto-suave); font-weight: 600; }
 .badge { font-size: 0.72rem; }
 .btn-link { text-decoration: none; font-size: 1rem; }
 .btn-link:hover { opacity: 0.75; }

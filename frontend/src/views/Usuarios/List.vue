@@ -159,7 +159,7 @@
 <script>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useStore } from 'vuex'
-import FormInput from '@/components/FormInput.vue'
+import FormInput from '@/components/common/FormInput.vue'
 import api from '@/services/api'
 import associacoesService from '@/services/associacoes.service'
 import hortasService from '@/services/hortas.service'

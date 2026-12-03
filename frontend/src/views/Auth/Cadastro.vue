@@ -54,7 +54,7 @@
           </form>
 
           <div class="mt-3 text-center small">
-            Já tem conta? <router-link to="/login" class="text-success">Entrar</router-link>
+            Já tem conta? <router-link to="/login" class="fw-bold">Entrar</router-link>
           </div>
         </div>
       </div>
@@ -66,7 +66,7 @@
 import { ref, reactive } from 'vue'
 import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
-import FormInput from '@/components/FormInput.vue'
+import FormInput from '@/components/common/FormInput.vue'
 import { validarCpf, validarCnpj, mascaraCpf, mascaraCnpj } from '@/utils/documentos'
 
 const CAMPOS = ['razao_social', 'cnpj', 'nome_completo', 'apelido', 'cpf', 'data_de_nascimento', 'email', 'senha', 'confirmar_senha']
@@ -194,12 +194,13 @@ export default {
 </script>
 
 <style scoped>
-.left-panel { flex: 0 0 40%; background: linear-gradient(135deg, #00c853 0%, #00a152 100%); }
-.right-panel { flex: 1; padding: 32px 16px; }
+.left-panel { flex: 0 0 40%; background: radial-gradient(circle at 20% 15%, rgba(96,165,250,0.35), transparent 45%), linear-gradient(135deg, #1e3a8a 0%, #312e81 55%, #0f172a 100%); }
+.left-panel h2 { color: #fff; }
+.right-panel { flex: 1; padding: 32px 16px; background: var(--gg-fundo); }
 .cadastro-card { width: 100%; max-width: 560px; border-radius: 16px; }
 .cadastro-card .card-body { padding: 32px; }
 .cadastro-card h3 { font-size: 20px; font-weight: 700; }
-.secao { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #0f9d58; margin-bottom: 12px; }
+.secao { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gg-marca); margin-bottom: 12px; }
 
 .cadastro-cta {
   height: 52px;
@@ -207,9 +208,10 @@ export default {
   font-weight: 700;
   font-size: 16px;
   color: #fff;
-  background-color: #0f9d58;
+  background-color: var(--gg-marca);
   border: none;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.25);
 }
-.cadastro-cta:hover { background-color: #0e8f4e; }
+.cadastro-cta:hover { background-color: var(--gg-marca-escura); }
 .cadastro-cta:disabled { opacity: 0.6; cursor: not-allowed; }
 </style>
