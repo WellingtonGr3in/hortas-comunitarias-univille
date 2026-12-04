@@ -50,7 +50,7 @@ class SessaoService
         // Cargo desativado (ex.: dependente) não entra no sistema
         $cargo = $usuario->cargo_uuid ? $this->cargoModel->find($usuario->cargo_uuid) : null;
         if (!$cargo || $cargo->excluido) {
-            throw new Exception('Acesso do usuário bloqueado');
+            throw new AcessoNegadoException('Acesso do usuário bloqueado');
         }
 
         $payload = [

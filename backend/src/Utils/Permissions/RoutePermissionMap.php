@@ -158,6 +158,8 @@ class RoutePermissionMap
         '/pagamentos GET'                                           => ['pagamentos_get'],
         '/pagamentos/{uuid} GET'                                    => ['pagamentos_get_uuid'],
         '/pagamentos POST'                                          => ['pagamentos_post'],
+        // O PagamentoService confere quem pode quitar cada tipo de mensalidade
+        '/pagamentos/mensalidade POST'                              => ['pagamentos_post'],
         '/pagamentos/{uuid} PUT'                                    => ['pagamentos_put'],
         '/pagamentos/{uuid} DELETE'                                 => ['pagamentos_delete'],
 

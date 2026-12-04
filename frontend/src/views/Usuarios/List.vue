@@ -135,6 +135,7 @@
               <th scope="col">Associação</th>
               <th scope="col">Horta</th>
               <th scope="col">Status</th>
+              <th scope="col">Ações</th>
             </tr>
           </thead>
           <tbody>
@@ -148,28 +149,96 @@
               <td>
                 <span class="badge" :class="estaAtivo(usuario) ? 'bg-success' : 'bg-secondary'">{{ nomeStatus(usuario) }}</span>
               </td>
+              <td><button type="button" class="btn btn-sm btn-outline-success" :aria-label="`Visualizar ${usuario.nome_completo || usuario.email}`" @click="visualizar(usuario, $event)">Visualizar</button></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+    <Teleport to="body">
+      <template v-if="usuarioSelecionado">
+        <div ref="modalUsuario" class="modal d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="usuario-detalhes-titulo" @click.self="fecharModal" @keydown.esc="fecharModal" @keydown.tab="conterFoco">
+          <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 id="usuario-detalhes-titulo" class="modal-title">Visualizar usuário</h5>
+                <button type="button" class="btn-close" aria-label="Fechar" :disabled="salvandoPermissoes" @click="fecharModal"></button>
+              </div>
+              <div class="modal-body">
+                <dl class="row">
+                  <dt class="col-sm-3">Nome</dt><dd class="col-sm-9">{{ usuarioSelecionado.nome_completo || '—' }}</dd>
+                  <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9">{{ usuarioSelecionado.email || '—' }}</dd>
+                  <dt class="col-sm-3">CPF</dt><dd class="col-sm-9">{{ formatarCpf(usuarioSelecionado.cpf) }}</dd>
+                  <dt class="col-sm-3">Cargo</dt><dd class="col-sm-9">{{ nomeVinculo(usuarioSelecionado, 'cargo') }}</dd>
+                  <dt class="col-sm-3">Associação</dt><dd class="col-sm-9">{{ nomeVinculo(usuarioSelecionado, 'associacao') }}</dd>
+                  <dt class="col-sm-3">Horta</dt><dd class="col-sm-9">{{ nomeVinculo(usuarioSelecionado, 'horta') }}</dd>
+                  <dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ nomeStatus(usuarioSelecionado) }}</dd>
+                </dl>
+                <hr />
+                <PermissoesUsuario v-if="gerenciaPermissoes" :key="usuarioSelecionado.uuid" :usuario="usuarioSelecionado" @ocupado="salvandoPermissoes = $event" />
+                <section v-else><h6>Permissões</h6><p class="text-muted">A gestão de permissões está disponível para o administrador da plataforma.</p></section>
+              </div>
+              <div class="modal-footer"><button type="button" class="btn btn-secondary" :disabled="salvandoPermissoes" @click="fecharModal">Fechar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-backdrop show"></div>
+      </template>
+    </Teleport>
   </div>
 </template>
 
 <script>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, onBeforeUnmount, reactive, ref } from 'vue'
 import { useStore } from 'vuex'
-import FormInput from '@/components/FormInput.vue'
+import FormInput from '@/components/common/FormInput.vue'
 import api from '@/services/api'
+import PermissoesUsuario from '@/components/usuarios/PermissoesUsuario.vue'
+import { cargoDoToken } from '@/utils/permissoes'
 import associacoesService from '@/services/associacoes.service'
 import hortasService from '@/services/hortas.service'
-import { formatarCpf } from '@/utils/format'
+import { cpfCorresponde, formatarCpf } from '@/utils/format'
 
 export default {
   name: 'UsuariosList',
-  components: { FormInput },
+  components: { FormInput, PermissoesUsuario },
   setup() {
     const store = useStore()
+    const usuarioSelecionado = ref(null)
+    const salvandoPermissoes = ref(false)
+    const modalUsuario = ref(null)
+    const gerenciaPermissoes = computed(() => cargoDoToken() === 'admin_plataforma')
+    let acionadorModal
+    let overflowAnterior
+    async function visualizar(usuario, evento) {
+      acionadorModal = evento.currentTarget
+      overflowAnterior = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      usuarioSelecionado.value = usuario
+      await nextTick()
+      modalUsuario.value?.focus()
+    }
+    function fecharModal() {
+      if (salvandoPermissoes.value) return
+      usuarioSelecionado.value = null
+      document.body.style.overflow = overflowAnterior || ''
+      acionadorModal?.focus()
+    }
+    function conterFoco(evento) {
+      const elementos = [...modalUsuario.value.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex="0"]')]
+      const primeiro = elementos[0]
+      const ultimo = elementos[elementos.length - 1]
+      if (evento.shiftKey && (document.activeElement === primeiro || document.activeElement === modalUsuario.value)) {
+        evento.preventDefault()
+        ultimo?.focus()
+      } else if (!evento.shiftKey && (document.activeElement === ultimo || document.activeElement === modalUsuario.value)) {
+        evento.preventDefault()
+        primeiro?.focus()
+      }
+    }
+    onBeforeUnmount(() => {
+      if (usuarioSelecionado.value) document.body.style.overflow = overflowAnterior || ''
+    })
     const busca = ref('')
     const mostrarFiltros = ref(false)
     const filtros = reactive({ cargo: '', associacao: '', horta: '' })
@@ -214,11 +283,10 @@ export default {
 
     const listaFiltrada = computed(() => {
       const termo = normalizar(busca.value)
-      const cpfBusca = /^[\d.\-\s]+$/.test(termo) ? termo.replace(/\D/g, '') : ''
       return usuarios.value.filter(usuario => {
-        const correspondeBusca = !termo || [usuario.nome_completo, usuario.apelido, usuario.email, usuario.cpf]
+        const correspondeBusca = !termo || [usuario.nome_completo, usuario.apelido, usuario.email]
           .some(value => normalizar(value).includes(termo)) ||
-          (cpfBusca && String(usuario.cpf ?? '').replace(/\D/g, '').includes(cpfBusca))
+          cpfCorresponde(usuario.cpf, termo)
         return correspondeBusca && Object.entries(filtros)
           .every(([tipo, uuid]) => !uuid || uuidVinculo(usuario, tipo) === uuid)
       })
@@ -262,6 +330,7 @@ export default {
     onMounted(carregarDados)
 
     return {
+      usuarioSelecionado, salvandoPermissoes, modalUsuario, gerenciaPermissoes, visualizar, fecharModal, conterFoco,
       busca, mostrarFiltros, filtros, isLoading, error, total, totalAtivos,
       distribuicaoCargos, opcoesCargos, opcoesAssociacoes, opcoesHortas,
       listaFiltrada, avisoReferencias, nomeVinculo, estaAtivo, nomeStatus,

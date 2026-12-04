@@ -54,9 +54,6 @@ class PermissaoDeCargoService
         } 
 
         $permissoesDeCargo = $this->permissaoDeCargoRepository->findByCargoUuid($cargoUuid);
-        if ($permissoesDeCargo->isEmpty()) {
-            throw new Exception('Permissões de cargo não encontrada');
-        }
         return $permissoesDeCargo;
     }
 

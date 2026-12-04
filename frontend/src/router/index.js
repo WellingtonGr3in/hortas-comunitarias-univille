@@ -8,32 +8,32 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/views/Home.vue'),
+    component: () => import('@/views/Dashboard/Dashboard.vue'),
     meta: { requiresAuth: true }
   },
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/Login.vue'),
+    component: () => import('@/views/Auth/Login.vue'),
     meta: { guest: true }
   },
   {
     path: '/cadastro',
     name: 'Cadastro',
-    component: () => import('@/views/Cadastro.vue'),
+    component: () => import('@/views/Auth/Cadastro.vue'),
     meta: { guest: true }
   },
   {
     path: '/associacoes',
     name: 'AssociacoesList',
     component: () => import('@/views/Associacoes/List.vue'),
-    meta: { requiresAuth: true, roles: ADMINS }
+    meta: { requiresAuth: true, roles: ADMIN_ASSOCIACAO }
   },
   {
     path: '/hortas',
     name: 'HortasList',
     component: () => import('@/views/Hortas/List.vue'),
-    meta: { requiresAuth: true, roles: ADMINS }
+    meta: { requiresAuth: true, roles: ADMIN_ASSOCIACAO }
   },
   {
     path: '/canteiros',
@@ -69,7 +69,7 @@ const routes = [
     path: '/hortas/:id/editar',
     name: 'HortasEdit',
     component: () => import('@/views/Hortas/Edit.vue'),
-    meta: { requiresAuth: true, roles: ADMINS }
+    meta: { requiresAuth: true, roles: ADMIN_ASSOCIACAO }
   },
   {
     path: '/canteiristas',
@@ -188,7 +188,7 @@ const routes = [
   {
     path: '/perfil',
     name: 'Perfil',
-    component: () => import('@/views/Perfil.vue'),
+    component: () => import('@/views/Perfil/Perfil.vue'),
     meta: { requiresAuth: true }
   },
   {

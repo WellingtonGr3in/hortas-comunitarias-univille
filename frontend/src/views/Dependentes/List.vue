@@ -46,8 +46,8 @@
 
 <script>
 import { mapGetters } from 'vuex'
-import DependentesSummary from '@/components/DependentesSummary.vue'
-import DependenteItem from '@/components/DependenteItem.vue'
+import DependentesSummary from '@/components/dependentes/DependentesSummary.vue'
+import DependenteItem from '@/components/dependentes/DependenteItem.vue'
 import { ehAdmin } from '@/utils/permissoes'
 
 export default {

@@ -397,6 +397,7 @@ class UsuarioService
         }
 
         $this->verificarCargoAtribuivel($cargo->slug, $data['cargo_uuid'] ?? null);
+        $this->verificarUsuarioGerenciavel($cargo->slug, $usuario, $payloadUsuarioLogado);
 
         switch ($cargo->slug) {
             case "admin_plataforma":
@@ -502,6 +503,7 @@ class UsuarioService
         }
 
         $cargo = $this->cargoService->findByUuidInternal($payloadUsuarioLogado['cargo_uuid']);
+        $this->verificarUsuarioGerenciavel($cargo->slug, $usuario, $payloadUsuarioLogado);
 
         switch ($cargo->slug) {
             case "admin_plataforma":
@@ -581,6 +583,23 @@ class UsuarioService
         $slugAtribuido = $this->cargoService->findByUuidInternal($cargoUuidAtribuido)->slug;
         if (!in_array($slugAtribuido, self::CARGOS_ATRIBUIVEIS[$cargoLogado] ?? [], true)) {
             throw new AcessoNegadoException('Você não pode atribuir este cargo');
+        }
+    }
+
+    // O admin só altera ou exclui quem tem um cargo que ele poderia atribuir (o próprio perfil sempre pode).
+    // Assim o admin de horta não mexe em outro admin, e ninguém mexe em quem está acima dele.
+    private function verificarUsuarioGerenciavel(string $cargoLogado, UsuarioModel $usuario, array $payloadUsuarioLogado): void
+    {
+        if ($cargoLogado === 'admin_plataforma' || $usuario->uuid === $payloadUsuarioLogado['usuario_uuid']) {
+            return;
+        }
+        try {
+            $slugDoAlvo = $usuario->cargo_uuid ? $this->cargoService->findByUuidInternal($usuario->cargo_uuid)->slug : null;
+        } catch (\Exception $e) {
+            $slugDoAlvo = null; // cargo desativado (ex.: dependente)
+        }
+        if (!in_array($slugDoAlvo, self::CARGOS_ATRIBUIVEIS[$cargoLogado] ?? [], true)) {
+            throw new AcessoNegadoException('Você não pode alterar ou excluir um usuário com este cargo');
         }
     }
 

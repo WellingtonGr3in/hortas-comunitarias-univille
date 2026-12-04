@@ -24,7 +24,7 @@ Se a sua associação ainda não usa o sistema, você mesmo pode criar a conta:
 3. Clique em **Entrar**. Você vai para a tela inicial, com o menu no topo. O menu muda conforme o seu perfil:
    - **Administrador da plataforma:** Início, Associações, Hortas, Canteiros, Canteiristas, Usuários, Pagamentos, Planos, Mensalidades, Mensalidades da associação, Dependentes, Inventário, Notificações e Perfil.
    - **Administrador de associação:** os mesmos itens, menos Planos.
-   - **Administrador de horta:** Início, Associações, Hortas, Canteiros, Canteiristas, Usuários, Pagamentos, Dependentes, Inventário, Notificações e Perfil.
+   - **Administrador de horta:** Início, Canteiros, Canteiristas, Usuários, Pagamentos, Dependentes, Inventário, Notificações e Perfil. Associações e Hortas ficam com a associação, que é quem cadastra e configura as hortas.
    - **Canteirista:** Início, Meus canteiros, Meus pagamentos, Dependentes, Avisos e Perfil.
 4. Para sair, use o botão de sair no canto superior direito.
 
@@ -40,6 +40,16 @@ Em **Notificações**, os avisos que você ainda não leu aparecem com um ponto 
 | Administrador de associação | Cuida das hortas da associação, dos associados, do financeiro e do inventário da associação |
 | Administrador de horta | Cuida dos canteiros, canteiristas, dependentes, do financeiro e do inventário da horta |
 | Canteirista | Consulta seus pagamentos, sua associação, seus canteiros e seus dependentes |
+
+**Dados pessoais protegidos.** O sistema só mostra o CPF e a data de nascimento de alguém a quem precisa deles:
+
+| Quem está vendo | Em listas | Ao abrir um registro |
+| --- | --- | --- |
+| A própria pessoa | Tudo | Tudo |
+| Administrador de horta ou de associação (só pessoas da sua parte) | CPF parcial (`***.456.789-**`), sem data de nascimento | CPF e data de nascimento completos |
+| Administrador da plataforma | CPF parcial, sem data de nascimento | CPF parcial, sem data de nascimento |
+
+O CPF de um dependente segue a mesma regra: quem o vê completo é o canteirista responsável por ele e a administração da horta ou da associação, ao abrir o registro. Procurar por CPF nas listas compara só a parte visível.
 
 ## Administrador da plataforma
 
