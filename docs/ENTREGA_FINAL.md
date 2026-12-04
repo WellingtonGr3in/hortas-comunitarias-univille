@@ -2,8 +2,6 @@
 
 Estado analisado: `main` em `c9b93a7` (04/12/2026), mais as 11 branches remotas.
 
-> ⚠️ **Antes de entregar:** os trechos marcados com `[PREENCHER]` dependem dos cards do Notion (grupos, sprints e decisões do cliente). Eles não estão no repositório, então não foram inventados aqui.
-
 ---
 
 ## Parte 1 — O que corrigir na especificação da API (Redoc)
@@ -131,58 +129,37 @@ postmanToOpenApi('postman/hortas-comunitarias.postman_collection.json', 'openapi
 
 ---
 
-## Parte 2 — Documento de entrega final
+## Parte 2 — O que foi feito no projeto
 
-### 2.1 O que foi feito
+O semestre começou a partir do fork da turma anterior (Initial commit de 18/09/2026), que já tinha a API REST, o banco de dados, o front-end web e o app mobile em versão MVP. Esta parte resume como o sistema está hoje e o que foi entregue desde então.
 
-> `[PREENCHER]` Os nomes dos grupos e a sprint de cada entrega vêm dos cards do Notion. Abaixo está o que o histórico do Git mostra, organizado por frente de trabalho.
+### 2.1 Como o sistema está hoje
 
-| Frente | Entregas | Quem (commits) | Sprint |
+| Parte | O que existe |
+| --- | --- |
+| **Backend (API REST)** | PHP 8.2 + Slim 4 + MySQL 8. 152 rotas em 27 módulos: sessões, usuários, associações, hortas, endereços, canteiros, canteiristas, dependentes, cargos e permissões, planos, mensalidades, pagamentos, financeiro, notificações, chaves, fila de usuários e inventário. Autenticação por JWT, permissão checada em cada rota e respostas de erro padronizadas |
+| **Front-end web** | Vue 3. Telas de login e cadastro, painel inicial, associações, hortas, canteiros, canteiristas, dependentes, usuários, planos, mensalidades (da plataforma e da associação), pagamentos, notificações, inventário e perfil. Layout com menu lateral e tema escuro; menus e ações aparecem conforme a permissão do perfil |
+| **App mobile** | React Native + Expo. Login e cadastro, início, associações, hortas, canteiros, pagamentos e perfil |
+| **Infraestrutura** | Docker Compose do sistema completo (MySQL, Redis, PHP, Nginx e front), migrations automáticas e CI no GitHub Actions que sobe a API e roda os testes do Postman (smoke tests e permissões por perfil) em todo PR |
+| **Documentação** | Índice geral (`DOCUMENTACAO.md`), Manual do Usuário, documentação da API e do banco, especificação funcional, documentos antigos separados em `docs/legado/` e Redoc (ainda desatualizado, ver Parte 1) |
+
+### 2.2 Entregas do semestre
+
+| Data | Onde | O que foi entregue | Quem |
 | --- | --- | --- | --- |
-| **Inventário** | Tabelas, API de itens e movimentações (histórico com saldo antes/depois), permissões por cargo e telas de lista/detalhe no front | Wellington Grein | `[PREENCHER]` |
-| **Financeiro** | Gestão de planos e mensalidades; pagamento vinculado à mensalidade (HC-71) com estorno; correção da associação nas mensalidades | Fallenback, xltgui, Wellington Grein | `[PREENCHER]` |
-| **Notificações** | Mensalidades e notificações; "marcar como lida" e "marcar todas como lidas" por usuário | xltgui, Fellipe Negherbon Prim | `[PREENCHER]` |
-| **Segurança e permissões** | Permissões por perfil conforme o Manual (HC-72); menor privilégio em dados sensíveis (CPF mascarado); gestão de permissões individuais no modal de usuários (HC-3) | Wellington Grein, Lucas-Bobato, Gian Fiamoncini | `[PREENCHER]` |
-| **Correções de API** | Tratamento padronizado de exceções; bugs de permissão de visualização e nomes; canteirista criado com horta e associação; campos de formulário que faltavam no banco; rota `/canteiristas` | xltgui, Wellington Grein | `[PREENCHER]` |
-| **Front-end web** | Tela de cadastro (HC-54); gestão de usuários com busca e filtros; layout do protótipo com menu lateral, painel inicial e tema escuro (PR #11); ajustes de menu por permissão (admin de horta não vê Associações/Hortas) | xltgui, gianAchei, Pedro Henrique Placidina, Lucas Felipe | `[PREENCHER]` |
-| **Infra e CI** | Docker do sistema completo; credenciais fora do repositório; CI com Newman (smoke tests + permissões por perfil, que bloqueia o PR) | Wellington Grein | `[PREENCHER]` |
-| **Documentação** | Organização da documentação e do legado (`DOCUMENTACAO.md`, `docs/legado/`), credenciais de teste conferidas, Manual do Usuário atualizado | Pedro Henrique Placidina | `[PREENCHER]` |
-
-### 2.2 O que ficou de fora do MVP
-
-| Item | Situação no repositório | Motivo |
-| --- | --- | --- |
-| Integração com gateway de pagamentos | README marca como "NDA ❌"; pagamentos são lançados manualmente | `[PREENCHER: decisão do cliente]` |
-| Envio de e-mail (aprovação de conta, lembrete de mensalidade, redefinição de senha) | Feito manualmente pelos admins, como previsto em `docs/db/README.md` | Simplificação do MVP já prevista no projeto do banco |
-| Upload de arquivos | Campos `url_*` guardam só links | Evitar custo de armazenamento no MVP (`docs/db/README.md`) |
-| Inventário e notificações no app mobile | O app não tem essas telas | `[PREENCHER: priorização]` |
-| Revert do layout do PR #11 | Existe na branch `revert-11-lucasfelipe`, mas **não** foi mergeado: a `main` continua com o layout novo | `[PREENCHER: confirmar se o revert ainda é necessário]` |
-| CRUD de usuários da branch `branch-prim` | Não foi mergeado e hoje **conflita** com a `main` | `[PREENCHER]` |
-| Especificação funcional (`docs/ESPECIFICACAO_FUNCIONAL.md`) e limpeza dos documentos duplicados na raiz | Só na `pedro-branch`; o merge com a `main` é limpo | Falta abrir o PR |
-| Redoc atualizado | Publicado ainda é o de 18/09 (ver Parte 1) | Workflow apontando para branch inexistente |
-
-> `[PREENCHER]` Citar aqui as decisões do cliente e a priorização de infra que estão nos cards (por exemplo: o que o cliente pediu para cortar e por que a infra/CI veio antes de funcionalidades).
-
-### 2.3 Próximos passos para a próxima turma
-
-**Prioridade alta (deixar o que existe correto)**
-
-1. Corrigir o `api-doc.yml` (branch `main`, `servers`, autenticação) e regenerar o Redoc.
-2. Incluir as 44 rotas que faltam na coleção `hortas-comunitarias`, começando pelo Inventário.
-3. Trocar `new Exception('... não encontrado')` por `RecursoNaoEncontradoException` nos 20 services, para devolver 404.
-4. Adicionar Inventário, `pagamentos/mensalidade` e notificações às coleções `smoke-tests` e `permissoes-por-perfil`.
-5. Mergear a `pedro-branch` (documentação) e decidir o destino da `branch-prim` e da `revert-11-lucasfelipe`.
-6. Apagar as branches já mergeadas: `feat/HC-3`, `feat/usuarios-crud`, `feature/gestao-planos-mensalidades`, `fix/initial-bugs`, `fix/permissoes-por-perfil`, `lucasfelipe` e `wellington-permissoes-por-perfil`.
-
-**Prioridade média (completar o MVP)**
-
-7. Inventário e notificações no app mobile.
-8. Alerta quando um item ficar abaixo da `quantidade_minima` (o campo já existe e pode virar notificação).
-9. Renumerar a migration 11 duplicada e remover do `RoutePermissionMap` a rota que não existe.
-10. Atualizar o README com os grupos desta turma (hoje lista os da turma anterior).
-
-**Depois do MVP**
-
-11. Gateway de pagamentos, se o cliente aprovar.
-12. Envio de e-mails automáticos.
-13. Upload de arquivos em vez de links.
+| 14/10 | PR #1 | Correção de bugs de permissão de visualização e de nomes; mensalidades e notificações | xltgui |
+| 15/10 | Direto na `main` | Módulo de Inventário: itens, movimentações com histórico de saldo e telas de lista e detalhe | Wellington Grein |
+| 15/10 | PR #3 | Atualização da documentação | Pedro Henrique Placidina |
+| 15/10 | PR #4 | Marcar notificação como lida | Fellipe Negherbon Prim |
+| 16/10 | PR #5 | Tela de gestão de usuários com busca, filtros e resumo de status | gianAchei |
+| 16/10 | PR #6 | Gestão de planos e mensalidades | Fallenback |
+| 16/10 | Direto na `main` | Docker do sistema completo; correção da associação nas mensalidades; inventário liberado para o admin de horta; canteirista criado já com horta e associação; pagamentos restritos por cargo | Wellington Grein |
+| 22/10 | PR #7 | Permissões por perfil conforme o Manual do Usuário, com testes automáticos de permissão na CI | Wellington Grein |
+| 22/10 | Direto na `main` | Credenciais removidas do repositório (a senha do banco na CI passou a ser gerada na hora) | Wellington Grein |
+| 03/11 | PR #8 | Tratamento padronizado de erros da API; pagamento vinculado à mensalidade (HC-71); tela de cadastro (HC-54) | xltgui |
+| 06/11 | PR #9 | Menor privilégio nos dados sensíveis: CPF mascarado e dados pessoais só para quem pode vê-los | Lucas-Bobato |
+| 30/11 | PR #10 | Ajuste das permissões por perfil conforme o Manual do Usuário | Wellington Grein |
+| 03/12 | PR #11 | Layout do protótipo no front: menu lateral, painel inicial e tema escuro | Pedro Henrique Placidina |
+| 04/12 | PR #12 | Gestão de permissões individuais no modal de usuários (HC-3) | Gian Fiamoncini |
+| 04/12 | PR #13 | Admin de horta sem acesso a Associações e Hortas; ações do front só para quem tem permissão | Lucas Felipe |
+| 04/12 | `pedro-branch` (PR a abrir) | Especificação funcional (Inventário e Portal do Canteirista), Manual do Usuário atualizado, remoção dos documentos duplicados da raiz e este documento de entrega | Pedro Henrique Placidina |
