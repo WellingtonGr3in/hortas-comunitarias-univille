@@ -41,12 +41,24 @@ export function avisarAcessoNegado(mensagem) {
   window.dispatchEvent(new CustomEvent('acesso-negado', { detail: { mensagem } }))
 }
 
-// Cargo do usuário logado, lido do token (mesma fonte que o guard do router usa)
-export function cargoDoToken() {
+// Dados do usuário logado guardados no token (usuario_uuid, cargo_uuid, cargo_slug, associacao_uuid, horta_uuid)
+export function dadosDoToken() {
   try {
     const token = localStorage.getItem('token')
-    return token ? jwtDecode(token).cargo_slug || null : null
+    return token ? jwtDecode(token) : {}
   } catch {
-    return null
+    return {}
   }
+}
+
+// Cargo do usuário logado, lido do token (mesma fonte que o guard do router usa)
+export function cargoDoToken() {
+  return dadosDoToken().cargo_slug || null
+}
+
+// Cargos que cada perfil pode dar a outro usuário. Espelha CARGOS_ATRIBUIVEIS do UsuarioService.
+export const CARGOS_ATRIBUIVEIS = {
+  admin_plataforma: ['admin_plataforma', 'admin_associacao_geral', 'admin_horta_geral', 'canteirista'],
+  admin_associacao_geral: ['admin_associacao_geral', 'admin_horta_geral', 'canteirista'],
+  admin_horta_geral: ['canteirista']
 }

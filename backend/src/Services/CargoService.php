@@ -122,6 +122,6 @@ class CargoService
     }
     private function isCargoAdminHorta(array $payloadUsuarioLogado): bool
     {
-        return $this->findByUuidInternal($payloadUsuarioLogado['cargo_uuid'])->slug === "admin_horta";
+        return $this->findByUuidInternal($payloadUsuarioLogado['cargo_uuid'])->slug === "admin_horta_geral";
     }
 }
