@@ -151,7 +151,7 @@ O semestre começou a partir do fork da turma anterior (Initial commit de 18/09/
 | 15/10 | Direto na `main` | Módulo de Inventário: itens, movimentações com histórico de saldo e telas de lista e detalhe | Wellington Grein |
 | 15/10 | PR #3 | Atualização da documentação | Pedro Henrique Placidina |
 | 15/10 | PR #4 | Marcar notificação como lida | Fellipe Negherbon Prim |
-| 16/10 | PR #5 | Tela de gestão de usuários com busca, filtros e resumo de status | gianAchei |
+| 16/10 | PR #5 | Tela de gestão de usuários com busca, filtros e resumo de status | gian |
 | 16/10 | PR #6 | Gestão de planos e mensalidades | Fallenback |
 | 16/10 | Direto na `main` | Docker do sistema completo; correção da associação nas mensalidades; inventário liberado para o admin de horta; canteirista criado já com horta e associação; pagamentos restritos por cargo | Wellington Grein |
 | 22/10 | PR #7 | Permissões por perfil conforme o Manual do Usuário, com testes automáticos de permissão na CI | Wellington Grein |
