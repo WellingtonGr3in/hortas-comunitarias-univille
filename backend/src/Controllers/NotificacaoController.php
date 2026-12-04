@@ -32,7 +32,7 @@ class NotificacaoController
                     'carteirista_uuid' => $n->carteirista_uuid,
                     'carteirista_nome' => $n->Canteirista->nome ?? null,
                     'horta_uuid' => $n->horta_uuid,
-                    'horta_nome' => $n->horta->nome ?? null,
+                    'horta_nome' => $n->horta->nome_da_horta ?? null,
                     'data_evento' => $n->data_evento?->format('Y-m-d H:i:s'),
                     'data_inicio' => $n->data_inicio?->format('Y-m-d H:i:s'),
                     'data_fim' => $n->data_fim?->format('Y-m-d H:i:s'),
@@ -73,7 +73,7 @@ class NotificacaoController
                     'mensagem' => $n->mensagem,
                     'prioridade' => $n->prioridade,
                     'data_evento' => $n->data_evento?->format('Y-m-d H:i:s'),
-                    'horta_nome' => $n->horta->nome ?? null,
+                    'horta_nome' => $n->horta->nome_da_horta ?? null,
                     'lida' => isset($lidas[$n->uuid]),
                 ];
             });
@@ -107,7 +107,7 @@ class NotificacaoController
                 'carteirista_uuid' => $notificacao->carteirista_uuid,
                 'carteirista_nome' => $notificacao->Canteirista->nome ?? null,
                 'horta_uuid' => $notificacao->horta_uuid,
-                'horta_nome' => $notificacao->horta->nome ?? null,
+                'horta_nome' => $notificacao->horta->nome_da_horta ?? null,
                 'data_evento' => $notificacao->data_evento?->format('Y-m-d H:i:s'),
                 'data_inicio' => $notificacao->data_inicio?->format('Y-m-d H:i:s'),
                 'data_fim' => $notificacao->data_fim?->format('Y-m-d H:i:s'),

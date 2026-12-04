@@ -45,7 +45,7 @@ export default {
 
     const lista = computed(() => store.getters['notificacoes/allNotificacoes'] || [])
     const naoLidas = computed(() => store.getters['notificacoes/unreadCount'] || 0)
-    const recentes = computed(() => lista.value.slice(0, 4))
+    const recentes = computed(() => (store.getters['notificacoes/vigentes'] || []).slice(0, 4))
     const titulo = computed(() => (store.getters['auth/cargoSlug'] === 'canteirista' ? 'Avisos' : 'Notificações'))
 
     const iconePorPrioridade = prioridade => {

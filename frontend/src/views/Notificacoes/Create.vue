@@ -171,6 +171,19 @@ import { ref, reactive, computed, onMounted } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
 
+// Data/hora local no formato do campo datetime-local (YYYY-MM-DDTHH:mm), sem converter para UTC
+function agoraLocal() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+}
+
+// "2026-12-12T09:00" -> "2026-12-12 09:00:00" (mantém o horário que a pessoa digitou)
+function paraMysql(valor) {
+  if (!valor) return null;
+  const s = valor.replace('T', ' ');
+  return s.length === 16 ? s + ':00' : s;
+}
+
 export default {
   name: 'CreateNotificacao',
   setup() {
@@ -186,7 +199,7 @@ export default {
       data_evento: '',
       prioridade: 'media',
       ativa: true,
-      data_inicio: new Date().toISOString().slice(0, 16),
+      data_inicio: agoraLocal(),
       data_fim: ''
     });
 
@@ -277,8 +290,8 @@ export default {
           mensagem: form.mensagem,
           prioridade: form.prioridade,
           ativa: form.ativa ? 1 : 0,
-          data_inicio: form.data_inicio ? new Date(form.data_inicio).toISOString().slice(0, 19).replace('T', ' ') : null,
-          data_fim: form.data_fim ? new Date(form.data_fim).toISOString().slice(0, 19).replace('T', ' ') : null,
+          data_inicio: paraMysql(form.data_inicio),
+          data_fim: paraMysql(form.data_fim),
         };
 
         if (form.tipo === 'aviso_canteirista') {
@@ -288,7 +301,7 @@ export default {
         if (form.tipo === 'evento_horta') {
           payload.horta_uuid = form.horta_uuid;
           if (form.data_evento) {
-            payload.data_evento = new Date(form.data_evento).toISOString().slice(0, 19).replace('T', ' ');
+            payload.data_evento = paraMysql(form.data_evento);
           }
         }
 

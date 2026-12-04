@@ -20,6 +20,10 @@
           <div class="card-label">Ativas</div>
         </div>
         <div class="summary-card">
+          <div class="card-value">{{ agendadasCount }}</div>
+          <div class="card-label">Agendadas</div>
+        </div>
+        <div class="summary-card">
           <div class="card-value">{{ inativasCount }}</div>
           <div class="card-label">Inativas</div>
         </div>
@@ -77,12 +81,12 @@
               </td>
               <td>
                 <span class="badge-prioridade" :class="'prioridade-' + notif.prioridade">
-                  {{ notif.prioridade }}
+                  {{ formatPrioridade(notif.prioridade) }}
                 </span>
               </td>
               <td>
-                <span class="status-badge" :class="notif.ativa ? 'status-ativa' : 'status-inativa'">
-                  {{ notif.ativa ? 'Ativa' : 'Inativa' }}
+                <span class="status-badge" :class="classeStatus(notif)">
+                  {{ nomeStatus(notif) }}
                 </span>
               </td>
               <td class="datas-col">
@@ -93,7 +97,9 @@
                 <div v-else class="text-muted">Sem prazo</div>
               </td>
               <td class="actions-col">
-                <router-link 
+                <span v-if="!podeGerir(notif)" class="text-muted small" title="Só o administrador da plataforma altera um Aviso Geral">—</span>
+                <template v-else>
+                <router-link
                   :to="'/notificacoes/' + notif.id + '/editar'" 
                   class="btn-edit"
                   title="Editar"
@@ -107,6 +113,7 @@
                 >
                   🗑️
                 </button>
+                </template>
               </td>
             </tr>
           </tbody>
@@ -149,9 +156,9 @@
       </div>
 
       <div v-else>
-        <div v-if="notificacoes && notificacoes.length">
+        <div v-if="feed.length">
           <NotificacaoItem
-            v-for="n in notificacoes"
+            v-for="n in feed"
             :key="n.id"
             :notificacao="n"
             @mark-read="onMarkRead"
@@ -165,6 +172,7 @@
 
 <script>
 import { ehAdmin } from '@/utils/permissoes'
+import { estaVigente } from '@/store/modules/notificacoes'
 import { mapGetters, mapState } from 'vuex'
 import NotificacoesSummary from '@/components/notificacoes/NotificacoesSummary.vue'
 import NotificacaoItem from '@/components/notificacoes/NotificacaoItem.vue'
@@ -191,6 +199,11 @@ export default {
     notificacoes() { 
       return this.allNotificacoes 
     },
+
+    // Feed do canteirista: só os avisos em vigor (sem expirados nem agendados)
+    feed() {
+      return this.$store.getters['notificacoes/vigentes'] || []
+    },
     
     filteredNotificacoes() {
       if (!this.searchQuery || !this.notificacoes) {
@@ -208,19 +221,25 @@ export default {
     },
     
     ativasCount() {
-      return this.notificacoes?.filter(n => n.ativa === 1 || n.ativa === true).length || 0
+      return this.notificacoes?.filter(n => this.estaAtiva(n)).length || 0
     },
-    
+
+    // Ativas, mas com data de início no futuro
+    agendadasCount() {
+      return this.notificacoes?.filter(n => this.nomeStatus(n) === 'Agendada').length || 0
+    },
+
+    // Desativadas e as que já passaram da data de fim
     inativasCount() {
-      return this.notificacoes?.filter(n => n.ativa === 0 || n.ativa === false).length || 0
+      return this.notificacoes?.filter(n => ['Inativa', 'Expirada'].includes(this.nomeStatus(n))).length || 0
     },
     
     porExpirarCount() {
       const now = new Date()
       const sevenDays = 7 * 24 * 60 * 60 * 1000
       return this.notificacoes?.filter(n => {
-        if (!n.data_fim || !n.ativa) return false
-        const dataFim = new Date(n.data_fim)
+        if (!n.data_fim || !this.estaAtiva(n)) return false
+        const dataFim = new Date(n.data_fim.replace(' ', 'T'))
         const diff = dataFim - now
         return diff > 0 && diff <= sevenDays
       }).length || 0
@@ -231,7 +250,39 @@ export default {
     alerts() { return this.alertsCount }
   },
   methods: {
-    onSearch() { 
+    expirou(n) {
+      return !!n.data_fim && new Date(n.data_fim.replace(' ', 'T')) < new Date()
+    },
+
+    agendada(n) {
+      return !!n.data_inicio && new Date(n.data_inicio.replace(' ', 'T')) > new Date()
+    },
+
+    // Ativa = em vigor agora (mesma regra do sino e do feed)
+    estaAtiva(n) {
+      return estaVigente(n)
+    },
+
+    nomeStatus(n) {
+      if (!(n.ativa === 1 || n.ativa === true)) return 'Inativa'
+      if (this.expirou(n)) return 'Expirada'
+      return this.agendada(n) ? 'Agendada' : 'Ativa'
+    },
+
+    classeStatus(n) {
+      return { Ativa: 'status-ativa', Agendada: 'status-agendada' }[this.nomeStatus(n)] || 'status-inativa'
+    },
+
+    formatPrioridade(p) {
+      return { baixa: 'Baixa', media: 'Média', alta: 'Alta' }[p] || p
+    },
+
+    // Mesma regra da API: Aviso Geral só o admin da plataforma altera; o resto, o admin dentro do escopo
+    podeGerir(n) {
+      return n.tipo !== 'aviso_geral' || this.$store.getters['auth/cargoSlug'] === 'admin_plataforma'
+    },
+
+    onSearch() {
       this.$store.dispatch('notificacoes/fetchNotificacoes', { q: this.q }) 
     },
     
@@ -476,6 +527,11 @@ export default {
 .status-ativa {
   background: #d4edda;
   color: #155724;
+}
+
+.status-agendada {
+  background: #fff3cd;
+  color: #856404;
 }
 
 .status-inativa {

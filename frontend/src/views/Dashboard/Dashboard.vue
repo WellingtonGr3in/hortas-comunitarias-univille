@@ -152,7 +152,7 @@ export default {
     const itens = ref([])
     const mensalidades = ref([])
 
-    const notificacoes = computed(() => store.getters['notificacoes/allNotificacoes'] || [])
+    const notificacoes = computed(() => store.getters['notificacoes/vigentes'] || [])
     const naoLidas = computed(() => store.getters['notificacoes/unreadCount'] || 0)
 
     // Formatação
