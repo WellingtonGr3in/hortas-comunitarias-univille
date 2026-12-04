@@ -14,6 +14,18 @@ export const NOMES_DOS_CARGOS = {
   canteirista: 'Canteirista'
 }
 
+// Quem pode criar, editar e excluir em cada cadastro.
+// Quem não está aqui só consulta. O admin de horta não abre Associações nem Hortas:
+// quem configura as hortas é a associação.
+export const ACOES = {
+  associacoes: { criar: PLATAFORMA, editar: PLATAFORMA, excluir: PLATAFORMA },
+  hortas: { criar: ADMIN_ASSOCIACAO, editar: ADMIN_ASSOCIACAO, excluir: ADMIN_ASSOCIACAO }
+}
+
+export function podeFazer(cargoSlug, cadastro, acao) {
+  return (ACOES[cadastro]?.[acao] || []).includes(cargoSlug)
+}
+
 export function ehAdmin(cargoSlug) {
   return ADMINS.includes(cargoSlug)
 }
