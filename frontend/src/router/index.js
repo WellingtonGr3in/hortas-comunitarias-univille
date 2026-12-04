@@ -8,19 +8,19 @@ const routes = [
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/views/Dashboard/Dashboard.vue'),
+    component: () => import('@/views/Home.vue'),
     meta: { requiresAuth: true }
   },
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/Auth/Login.vue'),
+    component: () => import('@/views/Login.vue'),
     meta: { guest: true }
   },
   {
     path: '/cadastro',
     name: 'Cadastro',
-    component: () => import('@/views/Auth/Cadastro.vue'),
+    component: () => import('@/views/Cadastro.vue'),
     meta: { guest: true }
   },
   {
@@ -188,7 +188,7 @@ const routes = [
   {
     path: '/perfil',
     name: 'Perfil',
-    component: () => import('@/views/Perfil/Perfil.vue'),
+    component: () => import('@/views/Perfil.vue'),
     meta: { requiresAuth: true }
   },
   {

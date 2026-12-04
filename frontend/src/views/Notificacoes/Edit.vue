@@ -364,7 +364,7 @@ export default {
 
 .page-header h1 {
   font-size: 24px;
-  color: var(--gg-texto);
+  color: #2c3e50;
   margin: 0;
 }
 
@@ -380,7 +380,7 @@ export default {
 }
 
 .notificacao-form {
-  background: var(--gg-superficie);
+  background: white;
   padding: 30px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -394,7 +394,7 @@ export default {
   display: block;
   font-weight: 600;
   margin-bottom: 8px;
-  color: var(--gg-texto);
+  color: #34495e;
 }
 
 .form-group input[type="text"],
@@ -403,7 +403,7 @@ export default {
 .form-group textarea {
   width: 100%;
   padding: 10px;
-  border: 1px solid var(--gg-borda);
+  border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 14px;
 }
@@ -416,7 +416,7 @@ export default {
 .form-group small {
   display: block;
   margin-top: 5px;
-  color: var(--gg-texto-suave);
+  color: #7f8c8d;
   font-size: 12px;
 }
 

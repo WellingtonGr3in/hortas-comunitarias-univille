@@ -104,10 +104,10 @@
 <script>
 import { ref, computed, onMounted } from 'vue'
 import { useStore } from 'vuex'
-import MovimentacaoModal from '@/components/inventario/MovimentacaoModal.vue'
-import ItemDoInventarioModal from '@/components/inventario/ItemDoInventarioModal.vue'
+import MovimentacaoModal from '@/components/MovimentacaoModal.vue'
+import ItemDoInventarioModal from '@/components/ItemDoInventarioModal.vue'
 import { TIPOS_DE_ITEM, formatarQuantidade, estoqueBaixo } from '@/store/modules/inventario'
-import { useLocaisDoInventario } from '@/utils/locaisDoInventario'
+import { useLocaisDoInventario } from './locais'
 
 export default {
   name: 'InventarioList',

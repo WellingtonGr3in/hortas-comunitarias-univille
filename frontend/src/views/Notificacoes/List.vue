@@ -166,8 +166,8 @@
 <script>
 import { ehAdmin } from '@/utils/permissoes'
 import { mapGetters, mapState } from 'vuex'
-import NotificacoesSummary from '@/components/notificacoes/NotificacoesSummary.vue'
-import NotificacaoItem from '@/components/notificacoes/NotificacaoItem.vue'
+import NotificacoesSummary from '@/components/NotificacoesSummary.vue'
+import NotificacaoItem from '@/components/NotificacaoItem.vue'
 
 export default {
   name: 'NotificacoesList',
@@ -304,7 +304,7 @@ export default {
 
 .admin-header h2 {
   font-size: 24px;
-  color: var(--gg-texto);
+  color: #2c3e50;
   margin: 0;
 }
 
@@ -330,7 +330,7 @@ export default {
 }
 
 .summary-card {
-  background: var(--gg-superficie);
+  background: white;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -346,7 +346,7 @@ export default {
 
 .card-label {
   font-size: 14px;
-  color: var(--gg-texto-suave);
+  color: #7f8c8d;
 }
 
 .search-box {
@@ -356,7 +356,7 @@ export default {
 .search-input {
   width: 100%;
   padding: 12px;
-  border: 1px solid var(--gg-borda);
+  border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 14px;
 }
@@ -365,11 +365,11 @@ export default {
   text-align: center;
   padding: 40px;
   font-size: 16px;
-  color: var(--gg-texto-suave);
+  color: #7f8c8d;
 }
 
 .table-container {
-  background: var(--gg-superficie);
+  background: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   overflow-x: auto;
@@ -381,37 +381,37 @@ export default {
 }
 
 .notificacoes-table thead {
-  background: var(--gg-superficie-2);
+  background: #f8f9fa;
 }
 
 .notificacoes-table th {
   padding: 15px;
   text-align: left;
   font-weight: 600;
-  color: var(--gg-texto);
-  border-bottom: 2px solid var(--gg-borda);
+  color: #2c3e50;
+  border-bottom: 2px solid #dee2e6;
 }
 
 .notificacoes-table td {
   padding: 15px;
-  border-bottom: 1px solid var(--gg-borda);
+  border-bottom: 1px solid #dee2e6;
   vertical-align: top;
 }
 
 .titulo-col {
   font-weight: 600;
-  color: var(--gg-texto);
+  color: #2c3e50;
   max-width: 200px;
 }
 
 .mensagem-col {
   max-width: 300px;
-  color: var(--gg-texto-suave);
+  color: #555;
 }
 
 .datas-col {
   font-size: 12px;
-  color: var(--gg-texto-suave);
+  color: #7f8c8d;
 }
 
 .datas-col div {
@@ -451,8 +451,8 @@ export default {
 }
 
 .prioridade-baixa {
-  background: var(--gg-superficie-2);
-  color: var(--gg-texto-suave);
+  background: #ecf0f1;
+  color: #7f8c8d;
 }
 
 .prioridade-media {
@@ -506,11 +506,11 @@ export default {
 .no-data {
   text-align: center;
   padding: 40px;
-  color: var(--gg-texto-suave);
+  color: #7f8c8d;
 }
 
 .text-muted {
-  color: var(--gg-texto-suave);
+  color: #7f8c8d;
   font-size: 12px;
 }
 </style>

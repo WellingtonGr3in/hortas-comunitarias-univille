@@ -102,7 +102,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
 import api from '@/services/api'
-import FormInput from '@/components/common/FormInput.vue'
+import FormInput from '@/components/FormInput.vue'
 
 export default {
   name: 'HortasCreate',

@@ -63,9 +63,9 @@
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import inventarioService from '@/services/inventario.service'
-import MovimentacaoModal from '@/components/inventario/MovimentacaoModal.vue'
+import MovimentacaoModal from '@/components/MovimentacaoModal.vue'
 import { TIPOS_DE_ITEM, TIPOS_DE_MOVIMENTACAO, formatarQuantidade, estoqueBaixo, mensagemDeErro } from '@/store/modules/inventario'
-import { useLocaisDoInventario } from '@/utils/locaisDoInventario'
+import { useLocaisDoInventario } from './locais'
 
 export default {
   name: 'InventarioDetalhe',

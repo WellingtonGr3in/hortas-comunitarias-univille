@@ -183,7 +183,7 @@ export default {
 
 .header h2 {
   margin: 0;
-  color: var(--gg-texto);
+  color: #333;
 }
 
 .summary-cards {
@@ -194,7 +194,7 @@ export default {
 }
 
 .summary-card {
-  background: var(--gg-superficie);
+  background: white;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -203,7 +203,7 @@ export default {
 .summary-card h3 {
   margin: 0 0 12px 0;
   font-size: 14px;
-  color: var(--gg-texto-suave);
+  color: #666;
   font-weight: 500;
 }
 
@@ -211,24 +211,24 @@ export default {
   margin: 0;
   font-size: 28px;
   font-weight: 600;
-  color: var(--gg-verde);
+  color: #4CAF50;
 }
 
 .loading, .empty-state {
   text-align: center;
   padding: 40px;
-  background: var(--gg-superficie);
+  background: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .empty-state p {
   margin-bottom: 16px;
-  color: var(--gg-texto-suave);
+  color: #666;
 }
 
 .table-container {
-  background: var(--gg-superficie);
+  background: white;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
   overflow-x: auto;
@@ -240,29 +240,29 @@ export default {
 }
 
 .table thead {
-  background-color: var(--gg-superficie-2);
+  background-color: #f8f9fa;
 }
 
 .table th {
   padding: 12px 16px;
   text-align: left;
   font-weight: 600;
-  color: var(--gg-texto-suave);
-  border-bottom: 2px solid var(--gg-borda);
+  color: #555;
+  border-bottom: 2px solid #dee2e6;
 }
 
 .table td {
   padding: 12px 16px;
-  border-bottom: 1px solid var(--gg-borda);
+  border-bottom: 1px solid #dee2e6;
 }
 
 .table tbody tr:hover {
-  background-color: var(--gg-superficie-2);
+  background-color: #f8f9fa;
 }
 
 .valor {
   font-weight: 600;
-  color: var(--gg-verde);
+  color: #4CAF50;
 }
 
 .badge {
@@ -298,12 +298,12 @@ export default {
 }
 
 .btn-primary {
-  background-color: var(--gg-verde);
+  background-color: #4CAF50;
   color: white;
 }
 
 .btn-primary:hover {
-  background-color: #067d38;
+  background-color: #45a049;
 }
 
 .btn-icon {

@@ -205,11 +205,11 @@ export default {
 
 h2 {
   margin-bottom: 24px;
-  color: var(--gg-texto);
+  color: #333;
 }
 
 .form {
-  background: var(--gg-superficie);
+  background: white;
   padding: 24px;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -223,7 +223,7 @@ h2 {
   display: block;
   margin-bottom: 8px;
   font-weight: 500;
-  color: var(--gg-texto-suave);
+  color: #555;
 }
 
 .required {
@@ -233,7 +233,7 @@ h2 {
 .form-control {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--gg-borda);
+  border: 1px solid #ddd;
   border-radius: 4px;
   font-size: 14px;
   transition: border-color 0.2s;
@@ -241,7 +241,7 @@ h2 {
 
 .form-control:focus {
   outline: none;
-  border-color: var(--gg-verde);
+  border-color: #4CAF50;
 }
 
 .form-control.is-invalid {
@@ -278,12 +278,12 @@ h2 {
 }
 
 .btn-primary {
-  background-color: var(--gg-verde);
+  background-color: #4CAF50;
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #067d38;
+  background-color: #45a049;
 }
 
 .btn-secondary {
