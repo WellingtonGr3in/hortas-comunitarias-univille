@@ -26,8 +26,8 @@
 <script>
 import { computed, onMounted, ref } from 'vue'
 import { useStore } from 'vuex'
-import CanteirosSummary from '@/components/CanteirosSummary.vue'
-import CanteiroItem from '@/components/CanteiroItem.vue'
+import CanteirosSummary from '@/components/canteiros/CanteirosSummary.vue'
+import CanteiroItem from '@/components/canteiros/CanteiroItem.vue'
 
 export default {
   name: 'CanteirosList',
