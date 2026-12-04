@@ -15,7 +15,7 @@ O sistema tem duas formas de acesso: o **site**, usado pelos administradores, e 
 3. Clique em **Entrar**. Você vai para a tela inicial, com o menu no topo. O menu muda conforme o seu perfil:
    - **Administrador da plataforma:** Início, Associações, Hortas, Canteiros, Canteiristas, Usuários, Pagamentos, Planos, Mensalidades, Mensalidades da associação, Dependentes, Inventário, Notificações e Perfil.
    - **Administrador de associação:** os mesmos itens, menos Planos.
-   - **Administrador de horta:** Início, Associações, Hortas, Canteiros, Canteiristas, Usuários, Pagamentos, Dependentes, Inventário, Notificações e Perfil.
+   - **Administrador de horta:** Início, Canteiros, Canteiristas, Usuários, Pagamentos, Dependentes, Inventário, Notificações e Perfil. Associações e Hortas ficam com a associação, que é quem cadastra e configura as hortas.
    - **Canteirista:** Início, Meus canteiros, Meus pagamentos, Dependentes, Avisos e Perfil.
 4. Para sair, use o botão de sair no canto superior direito.
 

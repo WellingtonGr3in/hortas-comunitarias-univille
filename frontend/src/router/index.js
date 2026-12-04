@@ -27,13 +27,13 @@ const routes = [
     path: '/associacoes',
     name: 'AssociacoesList',
     component: () => import('@/views/Associacoes/List.vue'),
-    meta: { requiresAuth: true, roles: ADMINS }
+    meta: { requiresAuth: true, roles: ADMIN_ASSOCIACAO }
   },
   {
     path: '/hortas',
     name: 'HortasList',
     component: () => import('@/views/Hortas/List.vue'),
-    meta: { requiresAuth: true, roles: ADMINS }
+    meta: { requiresAuth: true, roles: ADMIN_ASSOCIACAO }
   },
   {
     path: '/canteiros',
@@ -69,7 +69,7 @@ const routes = [
     path: '/hortas/:id/editar',
     name: 'HortasEdit',
     component: () => import('@/views/Hortas/Edit.vue'),
-    meta: { requiresAuth: true, roles: ADMINS }
+    meta: { requiresAuth: true, roles: ADMIN_ASSOCIACAO }
   },
   {
     path: '/canteiristas',
